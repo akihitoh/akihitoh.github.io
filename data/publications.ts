@@ -83,6 +83,7 @@ export const PUBLICATIONS: Publications = {
       {
         era: "2025–",
         items: [
+          `Sodai Joshin, Fukuharu Tanaka, Tatsuya Amano, Akihito Hiromori, Akira Uchiyama, Hirozumi Yamaguchi, Sumio Morioka, Takahiro Inagawa, "HPC-Based Parameter Space Exploration for Dense PicoSat Formation Flying Toward Direct-to-Device Communications", 35th Congress of the International Council of the Aeronautical Sciences (ICAS 2026), Sep 2026.`,
           { c: `Hamada Rizk, Yui Maruyama, Akira Uchiyama, Akihito Hiromori, Hirozumi Yamaguchi, Sumio Morioka, Takahiro Inagawa, "Surrogate-Guided Graph Policy Learning for Real-Time Coordination of Mobile Agents", 2026 27th IEEE International Conference on Mobile Data Management (MDM 2026), pp.184-192, Jun 2026.`, doi: "10.1109/mdm71479.2026.00031" },
           `Sodai Joshin, Fukuharu Tanaka, Tatsuya Amano, Akira Uchiyama, Akihito Hiromori, Hirozumi Yamaguchi, Sumio Morioka, Takahiro Inagawa, "Preliminary Evaluation of HPC-Based Scenario Analysis for Dense Formation Flying", SC-Asia 2026 (Poster P-226), 2026.`,
           { c: `Yuto Inaba, Tatsuya Amano, Akihito Hiromori, Hirozumi Yamaguchi, "Environment-Aware Modeling and Analysis for LoRa Emergency Network Scheduling", Companion Proceedings of the 27th International Conference on Distributed Computing and Networking (ICDCN 2026), pp.24-25, 2026.`, doi: "10.1145/3737611.3776962" },
@@ -187,6 +188,8 @@ export const PUBLICATIONS: Publications = {
       {
         era: "2025–",
         items: [
+          `Tengis Buyantogtokh, Akira Uchiyama, Akihito Hiromori, Hirozumi Yamaguchi, Genma Hattori, Sou Ema, Sumio Morioka, Takahiro Inagawa, "Electromagnetic Simulation Methods Comparison for Satellite Formation-Flying Phased-Array Antennas", 第70回宇宙科学技術連合講演会, 3O13, 2026年11月.`,
+          `上新 颯大, 田中 福治, 天野 辰哉, 廣森 聡仁, 内山 彰, 山口 弘純, 森岡 澄夫, 稲川 貴大, "HPCによる多数機編隊飛行のシミュレーション", 第70回宇宙科学技術連合講演会, 3O15, 2026年11月.`,
           `稲葉 悠斗, 天野 辰哉, 廣森 聡仁, 山口 弘純, "多端末LoRa通信環境における衝突率予測型の自律送信制御", 情報処理学会 マルチメディア，分散，協調とモバイル(DICOMO2025)シンポジウム論文集, pp.935-942, 2025年6月.`,
           `吉崎 響, 内山 彰, 廣森 聡仁, 高井 峰生, 山口 弘純, "災害画像の要約に向けた深層学習モデルのファインチューニングによる被害状況分類の検討", 情報処理学会研究報告(DPS), 2025-DPS-202, 2025年.`,
           `Tengis Buyantogtokh, 内山 彰, 廣森 聡仁, 山口 弘純, Sumio Morioka, Takahiro Inagawa, "ダイレクト-ツー-セル接続性のためのPicoSatアレイ分散ビームフォーミングのシミュレーションに基づく評価", 情報処理学会研究報告, 2025年.`,
