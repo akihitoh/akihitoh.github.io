@@ -1,7 +1,6 @@
 "use client";
-// 研究テーマのカード一覧。先頭（重点テーマ）は全幅で表示する
+// 研究テーマの一覧。番号・題目・キーワードを 1 行に並べ、先頭（重点テーマ）に印を付ける
 import { Badge } from "@astryxdesign/core/Badge";
-import { Card } from "@astryxdesign/core/Card";
 import { Heading } from "@astryxdesign/core/Heading";
 import { HStack } from "@astryxdesign/core/HStack";
 import { StatusDot } from "@astryxdesign/core/StatusDot";
@@ -14,32 +13,30 @@ export function ThemeGrid({ themes, lang }: { themes: ResearchTheme[]; lang: Lan
   const isEn = lang === "en";
   const focusLabel = isEn ? "Current focus" : "現在の重点テーマ";
   return (
-    <div className="theme-grid">
+    <ol className="theme-list">
       {themes.map((t, i) => (
-        <Card key={t.num} padding={i === 0 ? 6 : 5}>
-          <VStack gap={3}>
-            <HStack gap={2} align="center" wrap="wrap">
-              <Badge label={t.num} />
-              {i === 0 && (
+        <li key={t.num} className={i === 0 ? "is-focus" : undefined}>
+          <span className="num">{t.num}</span>
+          <VStack gap={1}>
+            <Heading level={3}>{isEn ? t.en_title : t.ja}</Heading>
+            {!isEn && <Text type="supporting">{t.en}</Text>}
+            {i === 0 && (
+              <div style={{ marginTop: 6 }}>
                 <Badge variant="green" label={focusLabel} icon={<StatusDot variant="success" label={focusLabel} />} />
-              )}
-            </HStack>
-            <VStack gap={1}>
-              <Heading level={3}>{isEn ? t.en_title : t.ja}</Heading>
-              {!isEn && <Text type="supporting">{t.en}</Text>}
-            </VStack>
-            {isEn ? (
-              <Text as="p" color="secondary" display="block">{t.en_desc}</Text>
-            ) : (
-              <HStack gap={1.5} wrap="wrap">
-                {t.tags.map((tag) => (
-                  <Token key={tag} label={tag} size="sm" />
-                ))}
-              </HStack>
+              </div>
             )}
           </VStack>
-        </Card>
+          {isEn ? (
+            <Text as="p" color="secondary" display="block">{t.en_desc}</Text>
+          ) : (
+            <HStack gap={1.5} wrap="wrap">
+              {t.tags.map((tag) => (
+                <Token key={tag} label={tag} size="sm" />
+              ))}
+            </HStack>
+          )}
+        </li>
       ))}
-    </div>
+    </ol>
   );
 }

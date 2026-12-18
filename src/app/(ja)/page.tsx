@@ -12,7 +12,7 @@ export default function HomePage() {
   return (
     <>
       <ProfileHero lang="ja" />
-      <section id="themes" className="container" style={{ paddingBlock: "48px" }}>
+      <section id="themes" className="container band">
         <div style={{ marginBottom: 24 }}>
           <SectionHeader
             eyebrow="Research"

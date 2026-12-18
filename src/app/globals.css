@@ -8,6 +8,8 @@
   --font-family-body: var(--font-figtree), -apple-system, BlinkMacSystemFont, "Hiragino Sans",
     "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Yu Gothic", Meiryo, system-ui, sans-serif;
   --font-family-heading: var(--font-family-body);
+  /* ページ地は白（ダークは最暗色）にして、カードは枠線だけで区別する */
+  --color-background-body: var(--color-background-card);
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
@@ -23,6 +25,17 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: pretty; font-feature-settings: 
 
 .container { max-width: 1120px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 32px); }
 .page { padding-block: clamp(32px, 6vw, 56px) clamp(56px, 8vw, 96px); }
+
+/* 小見出し（英字ラベル）はアクセントの青 */
+.eyebrow {
+  display: block; color: var(--color-text-blue);
+  font-size: var(--font-size-sm); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+}
+/* セクション見出しは本文より一段大きく */
+.sec-head h2 { font-size: var(--font-size-2xl); line-height: 1.3; }
+/* ホームのセクションは罫線で区切る */
+.band { position: relative; padding-block: clamp(40px, 6vw, 64px); }
+.band::before { content: ""; position: absolute; top: 0; inset-inline: clamp(16px, 4vw, 32px); border-top: 1px solid var(--color-border); }
 
 /* ヘッダー: デスクトップは横並びナビ、860px 以下はドロワー */
 .site-header { position: sticky; top: 0; z-index: 50; background: var(--color-background-surface); border-bottom: 1px solid var(--color-border); }
@@ -60,30 +73,44 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: pretty; font-feature-settings: 
 @media (max-width: 860px) { .pub-toolbar { position: static; } }
 
 /* 略歴の年月列 */
-.cv-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding-block: 10px; border-top: 1px solid var(--color-border); }
-.cv-row:first-child { border-top: none; }
+.cv-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: start; padding-block: 12px; border-top: 1px solid var(--color-border); }
+.cv-row > :first-child { padding-top: 2px; }
 @media (max-width: 520px) { .cv-row { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
 
-/* 主要情報（ホーム）: 3 列 → モバイルで縦積み */
-.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.facts > div { padding: 16px 20px; border-inline-start: 1px solid var(--color-border); }
-.facts > div:first-child { border-inline-start: none; }
+/* 略歴ページ: 左右の列を独立に積んで空白を作らない。狭い画面では order 順に 1 列 */
+.cv-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 64px; align-items: start; }
+.cv-col { display: flex; flex-direction: column; gap: 48px; }
 @media (max-width: 860px) {
-  .facts { grid-template-columns: minmax(0, 1fr); }
-  .facts > div { border-inline-start: none; border-top: 1px solid var(--color-border); }
-  .facts > div:first-child { border-top: none; }
+  .cv-cols { display: flex; flex-direction: column; gap: 40px; }
+  .cv-col { display: contents; }
 }
 
-/* 重点テーマは全幅 */
-.theme-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.theme-grid > :first-child { grid-column: 1 / -1; }
-@media (max-width: 1000px) { .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .theme-grid { grid-template-columns: minmax(0, 1fr); } }
+/* ヒーロー: 左に研究の要約、右にプロフィール */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px 64px; align-items: start; }
+@media (max-width: 960px) { .hero { grid-template-columns: minmax(0, 1fr); } }
+.profile { border-inline-start: 2px solid var(--color-border-blue); padding-inline-start: 24px; word-break: auto-phrase; }
+.profile dl { margin: 0; display: grid; gap: 12px; }
+.profile dd { margin: 2px 0 0; word-break: auto-phrase; }
+
+/* 研究テーマ: 番号・題目・キーワードの 3 列の行 */
+.theme-list { list-style: none; margin: 0; padding: 0; }
+.theme-list li {
+  display: grid; grid-template-columns: 40px minmax(0, 5fr) minmax(0, 6fr); gap: 8px 24px; align-items: start;
+  padding-block: 20px; border-top: 1px solid var(--color-border);
+}
+.theme-list li:last-child { border-bottom: 1px solid var(--color-border); }
+.theme-list .num { color: var(--color-text-secondary); font-variant-numeric: tabular-nums; font-weight: 600; padding-top: 3px; }
+.theme-list li.is-focus .num { color: var(--color-text-blue); }
+@media (max-width: 860px) {
+  .theme-list li { grid-template-columns: 32px minmax(0, 1fr); }
+  .theme-list li > :last-child { grid-column: 2; }
+}
 
 .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
 @media (max-width: 860px) { .two-col { grid-template-columns: minmax(0, 1fr); } }
 
 .lede { max-width: 42em; }
+.note { word-break: auto-phrase; }
 /* ホームの見出しは狭い画面で一段小さく（細切れの改行を防ぐ） */
 @media (max-width: 520px) { .hero-title h1 { font-size: 28px; line-height: 1.3; } }
 .mail-at { color: var(--color-text-secondary); padding-inline: 2px; }

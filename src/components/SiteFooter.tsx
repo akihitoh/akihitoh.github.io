@@ -1,5 +1,7 @@
 import { HStack } from "@astryxdesign/core/HStack";
+import { Link } from "@astryxdesign/core/Link";
 import { Text } from "@astryxdesign/core/Text";
+import { KAKEN_URL_EN, KAKEN_URL_JA, RESEARCHMAP_URL } from "@/lib/site";
 import type { Lang } from "@/lib/types";
 
 // ビルド日時を最終更新日として表示する
@@ -23,10 +25,14 @@ export function SiteFooter({ lang }: { lang: Lang }) {
               <Text type="supporting"> Akihito Hiromori</Text>
             )}
           </Text>
+          <HStack gap={4} align="center" wrap="wrap">
+            <Link href={isEn ? `${RESEARCHMAP_URL}?lang=en` : RESEARCHMAP_URL} isExternalLink>researchmap</Link>
+            <Link href={isEn ? KAKEN_URL_EN : KAKEN_URL_JA} isExternalLink>KAKEN</Link>
           <Text type="supporting">
             {isEn ? "Last updated " : "最終更新 "}
             {formatDate(BUILT_AT, lang)} · © {BUILT_AT.getFullYear()} Akihito Hiromori
           </Text>
+          </HStack>
         </HStack>
       </div>
     </footer>

@@ -1,5 +1,4 @@
 "use client";
-import { Card } from "@astryxdesign/core/Card";
 import { ClickableCard } from "@astryxdesign/core/ClickableCard";
 import { Heading } from "@astryxdesign/core/Heading";
 import { HStack } from "@astryxdesign/core/HStack";
@@ -17,21 +16,21 @@ const LINKS = [
 
 export function ContactSection() {
   return (
-    <section id="contact" className="container" style={{ paddingBlock: "48px 72px" }}>
+    <section id="contact" className="container band" style={{ paddingBottom: 88 }}>
       <VStack gap={6}>
         <SectionHeader eyebrow="Contact" title="連絡先・リンク" />
         <div className="two-col">
-          <Card padding={6}>
+          <div>
             <VStack gap={2}>
               <Text type="supporting">Email</Text>
               <Heading level={3}>
                 <Email />
               </Heading>
               <Text as="p" color="secondary" display="block">
-                迷惑メール対策のため表記を変えています。[at] を @ に置き換えて送信してください。
+                <span className="note">迷惑メール対策のため表記を変えています。[at] を @ に置き換えて送信してください。</span>
               </Text>
             </VStack>
-          </Card>
+          </div>
           <VStack gap={3}>
             {LINKS.map((l) => (
               <ClickableCard key={l.href} label={l.title} href={l.href} target="_blank" padding={5}>

@@ -18,7 +18,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
   const isEn = lang === "en";
   const home = isEn ? "/about-en/" : "/";
   const name = isEn ? "Akihito Hiromori" : "廣森 聡仁";
-  const switchLabel = isEn ? "日本語" : "EN";
+  const switchLabel = isEn ? "日本語" : "English";
   const isSelected = (match?: string) => !!match && pathname.startsWith(match);
 
   return (
@@ -42,7 +42,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
                 <Button
                   label={switchLabel}
                   href={altHref}
-                  variant="primary"
+                  variant="secondary"
                   size="sm"
                 />
               </nav>

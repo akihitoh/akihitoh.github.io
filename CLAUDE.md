@@ -30,7 +30,7 @@ git push origin main
 - **Astryx の API 確認**: `npm run astryx -- component <Name>`（props 一覧）
 
 **Data Files**（`data/`）:
-- `research.yml` — 研究テーマ（ホーム日本語 + About English で共用。先頭が重点テーマで全幅表示）
+- `research.yml` — 研究テーマ（ホーム日本語 + About English で共用。先頭が重点テーマで、印を付けて表示）
 - `funds.yml` — 研究資金（`pi`: 研究代表者 / `co`: 研究分担者）。`en_title` は KAKEN の英語題目、英語題目がない課題は和訳し `en_translated: true`
 - `cv.yml` — 略歴（appointments / education。日本語 `ja_when`/`ja` は `/cv/`、英語 `when`/`en` は About English）
 - `activities.yml` — 受賞・学会活動（委員歴）・所属学会・特許・メディア報道（`en_` キーは About English）
