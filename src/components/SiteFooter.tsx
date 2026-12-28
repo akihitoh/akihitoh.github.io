@@ -34,6 +34,13 @@ export function SiteFooter({ lang }: { lang: Lang }) {
           </Text>
           </HStack>
         </HStack>
+        <div style={{ marginTop: 12 }}>
+          <Text type="supporting">
+            {isEn
+              ? "This site uses Google Analytics to understand how it is accessed."
+              : "このサイトでは、アクセス状況の把握のために Google Analytics を利用しています。"}
+          </Text>
+        </div>
       </div>
     </footer>
   );

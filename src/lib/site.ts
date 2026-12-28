@@ -8,6 +8,10 @@ export const SITE_DESCRIPTION = "大阪大学 D3センター 准教授 廣森聡
 export const SITE_DESCRIPTION_EN =
   "Akihito Hiromori, Associate Professor at D3 Center, The University of Osaka: research, publications and funding.";
 export const OG_IMAGE = "/assets/img/og.png";
+/** Google Analytics (GA4) の測定 ID（HTML に出る公開値） */
+export const GA_ID = "G-8E71HTE88V";
+/** アクセス解析は本番ビルドだけで読み込む（ローカルプレビューのアクセスを送らない） */
+export const ANALYTICS_ENABLED = process.env.NODE_ENV === "production";
 
 export const RESEARCHMAP_URL = "https://researchmap.jp/ahiromori";
 export const KAKEN_URL_JA = "https://nrid.nii.ac.jp/ja/nrid/1000090506544/";
